@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Attacks Reference Guide</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        thead {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        th {
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 3px solid #a93226;
+        }
+        
+        td {
+            padding: 20px;
+            border-bottom: 2px solid #ecf0f1;
+            vertical-align: top;
+        }
+        
+        .name-column {
+            width: 30%;
+            background-color: #f8f9fa;
+            text-align: center;
+            border-right: 3px solid #3498db;
+        }
+        
+        .attack-name {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .attack-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+        
+        .attack-icon:hover {
+            transform: scale(1.05);
+        }
+        
+        .sql-injection { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .xss { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .csrf { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .ddos { background: linear-gradient(135deg, #34495e, #2c3e50); }
+        .mitm { background: linear-gradient(135deg, #16a085, #1abc9c); }
+        .phishing { background: linear-gradient(135deg, #e67e22, #d35400); }
+        .session { background: linear-gradient(135deg, #2980b9, #3498db); }
+        .brute-force { background: linear-gradient(135deg, #c0392b, #a93226); }
+        .directory { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+        .xxe { background: linear-gradient(135deg, #8e44ad, #9b59b6); }
+        
+        .description {
+            font-size: 1em;
+            line-height: 1.6;
+            color: #34495e;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+        
+        .more-info {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px dashed #bdc3c7;
+        }
+        
+        .info-link {
+            display: inline-block;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .info-link:hover {
+            background: linear-gradient(45deg, #2980b9, #1f618d);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+        
+        .source {
+            font-size: 0.9em;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 8px;
+        }
+        
+        tbody tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        tbody tr:nth-child(odd) {
+            background-color: #ffffff;
+        }
+        
+        tbody tr:hover {
+            background-color: #e8f4fd;
+            transition: background-color 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 0.9em;
+            }
+            
+            .attack-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2em;
+            }
+            
+            th, td {
+                padding: 15px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Web Security Attacks Reference Guide</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Attack Type</th>
+                    <th>Description & Information</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="name-column">
+                        <div class="attack-name">SQL Injection</div>
+                        <div class="attack-icon sql-injection">💉</div>
+                    </td>
+                    <td>
+                        <div class="description">
+                            SQL Injection is a code injection technique that exploits vulnerabilities in an application's database layer. Attackers insert malicious SQL statements into entry fields, allowing them to manipulate database queries and potentially gain unauthorized access to sensitive data. This attack can lead to data theft, data corruption, or complete system compromise, making it one of the most dangerous web vulnerabilities.
+                        </div>
+                        <div class="more-info">
+                            <a href="https://owasp.org/www-community/attacks/SQL_Injection" target="_blank" class="info-link">Learn More About SQL Injection</a>
+                            <div class="source">Source: OWASP Foundation - SQL Injection Prevention</div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="name-column">
+                        <div class="attack-name">Cross-Site Scripting (XSS)</div>
+                        <div class="attack-icon xss">⚠️</div>
+                    </td>
+                    <td>
+                        <div class="description">
+                            Cross-Site Scripting (XSS) attacks occur when malicious scripts are injected into trusted websites viewed by other users. These scripts can steal session cookies, redirect users to malicious sites, or perform actions on behalf of the victim. XSS vulnerabilities are particularly dangerous because they exploit the trust users have in legitimate websites, making detection difficult for end users.
+                        </div>
+                        <div class="more-info">
+                            <a href="https://owasp.org/www-community/attacks/xss/" target="_blank" class="info-link">Learn More About XSS</a>
+                            <div class="source">Source: OWASP Foundation - Cross-Site Scripting</div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="name-column">
+                        <div class="attack-name">Cross-Site Request Forgery (CSRF)</div>
+                        <div class="attack-icon csrf">🔀</div>
+                    </td>
+                    <td>
+                        <div class="description">
+                            CSRF attacks trick authenticated users into executing unwanted actions on web applications where they're currently logged in. The attack works by exploiting the trust that a site has in the user's browser, forcing victims to perform state-changing requests like transferring funds or changing account settings. CSRF attacks are particularly effective because they leverage existing user sessions and don't require direct access to the victim's credentials.
+                        </div>
+                        <div class="more-info">
+                            <a href="https://owasp.org/www-community/attacks/csrf" target="_blank" class="info-link">Learn More About CSRF</a>
+                            <div class="source">Source: OWASP Foundation - Cross-Site Request Forgery</div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="name-column">
+                        <div class="attack-name">Distributed Denial of Service (DDoS)</div>
+                        <div class="attack-icon ddos">🌊</div>
+                    </td>
+                    <td>
+                        <div class="description">
+                            DDoS attacks overwhelm target servers, services, or networks with a flood of internet traffic from multiple sources. These coordinated attacks use networks of compromised computers (botnets) to generate massive amounts of requests, making legitimate traffic unable to reach the target. DDoS attacks can cause significant downtime, financial losses, and damage to an organization's reputation while being difficult to defend against due to their distributed nature.
+                        </div>
+                        <div class="more-info">
+                            <a href="https://www.cloudflare.com/learning/ddos/what-is-a-ddos-attack/" target="_blank" class="info-link">Learn More About DDoS</a>
+                            <div class="source">Source: Cloudflare - DDoS Attack Protection</div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="name-column">
+                        <div class="attack-name">Man-in-the-Middle (MitM)</div>
+                        <div class="attack-icon mitm">🕵️</div>
+                    </td>
+                    <td>
+                        <div class="description">
+                            Man-in-the-Middle attacks occur when attackers secretly intercept and potentially alter communications between two parties who believe they are communicating directly with each other. These attacks can capture sensitive information like login credentials, personal data, or financial information. MitM attacks are particularly dangerous on unsecured networks like public Wi-Fi, where attackers can easily position themselves between users and legitimate services.
+                        </div>
+                        <div class="more-info">
+                            <a href="https://www.kaspersky.com/resource-center/definitions/man-in-the-middle-attack" target="_blank" class="info-link">Learn More About MitM</a>
+                            <div class="source">Source: Kaspersky - Cybersecurity Resource Center</div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="name-column">
+                        <div class="attack-name">Phishing</div>
+                        <div class="attack-icon phishing">🎣</div>
+                    </td>
+                    <td>
+                        <div class="description">
+                            Phishing attacks use deceptive emails, websites, or messages to trick users into revealing sensitive information such as passwords, credit card numbers, or personal data. Attackers often impersonate trusted organizations or individuals to create a sense of urgency or legitimacy. Modern phishing attacks have become increasingly sophisticated, using social engineering techniques and realistic-looking fake websites that are difficult to distinguish from legitimate ones.
+                        </div>
+                        <div class="more-info">
+                            <a href="https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks" target="_blank" class="info-link">Learn More About Phishing</a>
+                            <div class="source">Source: CISA - Cybersecurity and Infrastructure Security Agency</div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="name-column">
+                        <div class="attack-name">Session Hijacking</div>
+                        <div class="attack-icon session">🔓</div>
+                    </td>
+                    <td>
+                        <div class="description">
+                            Session hijacking involves stealing or manipulating user session tokens to gain unauthorized access to user accounts. Attackers can capture session cookies through various methods including packet sniffing, malware, or cross-site scripting attacks. Once an attacker obtains a valid session token, they can impersonate the legitimate user and access their account without needing to know their password, making this attack particularly dangerous for authenticated applications.
+                        </div>
+                        <div class="more-info">
+                            <a href="https://owasp.org/www-community/attacks/Session_hijacking_attack" target="_blank" class="info-link">Learn More About Session Hijacking</a>
+                            <div class="source">Source: OWASP Foundation - Session Management</div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="name-column">
+                        <div class="attack-name">Brute Force Attack</div>
+                        <div class="attack-icon brute-force">🔨</div>
+                    </td>
+                    <td>
+                        <div class="description">
+                            Brute force attacks systematically attempt every possible combination of passwords or encryption keys until the correct one is found. These attacks rely on computational power and time rather than sophisticated techniques, making them particularly effective against weak passwords. Modern brute force attacks often use dictionary attacks, which try common passwords first, or distributed computing to increase the speed of password cracking attempts.
+                        </div>
+                        <div class="more-info">
+                            <a href="https://owasp.org/www-community/attacks/Brute_force_attack" target="_blank" class="info-link">Learn More About Brute Force</a>
+                            <div class="source">Source: OWASP Foundation - Authentication Security</div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="name-column">
+                        <div class="attack-name">Directory Traversal</div>
+                        <div class="attack-icon directory">📁</div>
+                    </td>
+                    <td>
+                        <div class="description">
+                            Directory traversal attacks exploit insufficient security validation of user-supplied file names, allowing attackers to access files and directories outside the web application's root directory. By using path manipulation techniques like "../" sequences, attackers can navigate the server's file system and potentially access sensitive configuration files, user data, or system files. These attacks can lead to information disclosure, remote code execution, or complete system compromise.
+                        </div>
+                        <div class="more-info">
+                            <a href="https://owasp.org/www-community/attacks/Path_Traversal" target="_blank" class="info-link">Learn More About Directory Traversal</a>
+                            <div class="source">Source: OWASP Foundation - Path Traversal Prevention</div>
+                        </div>
+                    </td>
+                </tr>
+                
+                <tr>
+                    <td class="name-column">
+                        <div class="attack-name">XML External Entity (XXE)</div>
+                        <div class="attack-icon xxe">📄</div>
+                    </td>
+                    <td>
+                        <div class="description">
+                            XML External Entity (XXE) attacks exploit vulnerabilities in XML parsers that process external entity references within XML documents. Attackers can use XXE to access local files, perform server-side request forgery, scan internal networks, or cause denial of service attacks. These vulnerabilities are particularly dangerous because XML processing is commonly used in web applications for data exchange, configuration files, and API communications, often without proper security controls.
+                        </div>
+                        <div class="more-info">
+                            <a href="https://owasp.org/www-community/vulnerabilities/XML_External_Entity_(XXE)_Processing" target="_blank" class="info-link">Learn More About XXE</a>
+                            <div class="source">Source: OWASP Foundation - XML Security</div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
